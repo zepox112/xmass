@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Merry Christmas, My Love ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-1: #07040a;
+            --bg-2: #1c0b16;
+            --bg-3: #0a1426;
+            --crimson: #e63946;
+            --rose: #ff758f;
+            --gold: #f6d365;
+            --gold-soft: #fde68a;
+            --glass: rgba(255, 255, 255, 0.07);
+            --glass-strong: rgba(255, 255, 255, 0.11);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text: #f8fafc;
+            --muted: rgba(248, 250, 252, 0.72);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 15% 15%, #2b0f1e 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, #162238 0%, transparent 50%),
+                linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 16px 70px;
+            position: relative;
+        }
+
+        /* ================= AMBIENT GLOW ORBS ================= */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            animation: driftOrb 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 260px;
+            height: 260px;
+            background: #e63946;
+            top: -60px;
+            left: -60px;
+        }
+
+        .orb-2 {
+            width: 280px;
+            height: 280px;
+            background: #f59e0b;
+            bottom: 8%;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        .orb-3 {
+            width: 220px;
+            height: 220px;
+            background: #ec4899;
+            top: 45%;
+            left: -70px;
+            animation-delay: 4s;
+        }
+
+        @keyframes driftOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(28px, -24px) scale(1.12);
+            }
+        }
+
+        /* ================= SNOWFALL CANVAS ================= */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ================= FAIRY LIGHTS WIRE ================= */
+        .fairy-wire {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 28px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            z-index: 4;
+            pointer-events: none;
+            border-top: 2px solid rgba(255, 255, 255, 0.14);
+            padding: 0 4px;
+        }
+
+        .bulb {
+            width: 9px;
+            height: 13px;
+            margin-top: 2px;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            animation: twinkle 1.6s infinite alternate ease-in-out;
+            box-shadow: 0 0 14px 2px currentColor;
+        }
+
+        .bulb::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 2px;
+            width: 5px;
+            height: 4px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .bulb:nth-child(4n+1) {
+            color: #ff4d6d;
+            background: #ff4d6d;
+            animation-delay: 0s;
+        }
+
+        .bulb:nth-child(4n+2) {
+            color: #f6d365;
+            background: #f6d365;
+            animation-delay: 0.4s;
+        }
+
+        .bulb:nth-child(4n+3) {
+            color: #7dd3fc;
+            background: #7dd3fc;
+            animation-delay: 0.8s;
+        }
+
+        .bulb:nth-child(4n+4) {
+            color: #6ee7b7;
+            background: #6ee7b7;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.35;
+                transform: translateY(0) scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(2px) scale(1.12);
+            }
+        }
+
+        /* ================= INTRO GIFT OVERLAY ================= */
+        #giftOverlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #2d0c1c 0%, #06040a 75%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.85s ease, visibility 0.85s ease, transform 0.85s ease;
+        }
+
+        #giftOverlay.opened {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        .gift-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 26px;
+            cursor: pointer;
+        }
+
+        .gift-halo {
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(246, 211, 101, 0.42) 0%, rgba(230, 57, 70, 0.2) 50%, transparent 72%);
+            animation: pulseHalo 2.2s infinite ease-in-out;
+        }
+
+        @keyframes pulseHalo {
+
+            0%,
+            100% {
+                transform: scale(0.92);
+                opacity: 0.65;
+            }
+
+            50% {
+                transform: scale(1.18);
+                opacity: 1;
+            }
+        }
+
+        .gift-box {
+            font-size: 5.6rem;
+            position: relative;
+            z-index: 2;
+            animation: floatGift 1.8s infinite ease-in-out;
+            filter: drop-shadow(0 12px 28px rgba(246, 211, 101, 0.45));
+            user-select: none;
+        }
+
+        @keyframes floatGift {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: translateY(-10px) rotate(-3deg) scale(1.04);
+            }
+
+            75% {
+                transform: translateY(-14px) rotate(3deg) scale(1.06);
+            }
+        }
+
+        .gift-title {
+            font-family: "Playfair Display", serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, var(--gold), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .gift-sub {
+            font-size: 0.94rem;
+            color: var(--muted);
+            letter-spacing: 0.3px;
+        }
+
+        .tap-pill {
+            margin-top: 22px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(10px);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold-soft);
+            animation: pulseHalo 2s infinite;
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        .wrapper {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 470px;
+            margin-top: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeDown 0.9s ease;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(246, 211, 101, 0.12);
+            border: 1px solid rgba(246, 211, 101, 0.35);
+            color: var(--gold-soft);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 2.2rem;
+            line-height: 1.15;
+            font-weight: 700;
+            background: linear-gradient(120deg, #ffffff 10%, var(--gold) 45%, var(--rose) 75%, #ffffff 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 5s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            to {
+                background-position: 220% center;
+            }
+        }
+
+        .hero p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* ================= LIQUID GLASS CARD ================= */
+        .glass-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            animation: riseIn 0.85s ease backwards;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ================= CINEMATIC PHOTO FRAME ================= */
+        .photo-wrap {
+            position: relative;
+            border-radius: 22px;
+            padding: 3.5px;
+            background: linear-gradient(135deg, var(--gold), var(--crimson), var(--rose), var(--gold));
+            background-size: 300% 300%;
+            animation: borderFlow 6s ease infinite;
+            margin-bottom: 18px;
+            box-shadow: 0 16px 38px rgba(230, 57, 70, 0.35);
+        }
+
+        @keyframes borderFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .photo-inner {
+            position: relative;
+            border-radius: 19px;
+            overflow: hidden;
+        }
+
+        .photo-inner img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+
+        .photo-inner:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Soft light sweep across photo */
+        .photo-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+            transform: translateX(-100%);
+            animation: photoSweep 6.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes photoSweep {
+
+            0%,
+            70% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(120%);
+            }
+        }
+
+        .photo-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(10, 8, 16, 0.58);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        /* ================= LOVE LETTER ================= */
+        .letter-text {
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: #f1f5f9;
+            min-height: 105px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--gold);
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .signature {
+            margin-top: 14px;
+            text-align: right;
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--gold);
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 16px;
+            padding: 13px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.16s ease, filter 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-crimson {
+            background: linear-gradient(135deg, #e63946, #ff4d6d);
+            color: #fff;
+            box-shadow: 0 10px 22px rgba(230, 57, 70, 0.38);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #f6d365);
+            color: #111827;
+            box-shadow: 0 10px 22px rgba(246, 211, 101, 0.3);
+        }
+
+        .btn-soft {
+            width: 100%;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+        }
+
+        /* ================= REASONS CAROUSEL ================= */
+        .section-head {
+            font-family: "Playfair Display", serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .reason-box {
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: center;
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #fff;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .reason-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .r-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .r-dot.active {
+            width: 22px;
+            border-radius: 99px;
+            background: var(--gold);
+        }
+
+        /* ================= LOCAL DB WISHES ================= */
+        textarea {
+            width: 100%;
+            min-height: 82px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.28);
+            color: #fff;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            outline: none;
+            resize: none;
+            transition: border-color 0.2s ease;
+        }
+
+        textarea:focus {
+            border-color: var(--gold);
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.42);
+        }
+
+        .wish-list {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .wish-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 15px;
+            padding: 12px 14px;
+            font-size: 0.89rem;
+            line-height: 1.5;
+            animation: fadeDown 0.35s ease;
+        }
+
+        .wish-meta {
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.52);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .del-btn {
+            color: var(--rose);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ================= FLOATING EMOJI PARTICLES ================= */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 9998;
+            animation: flyUp 1.9s ease-out forwards;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) scale(0.75) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-170px) scale(1.55) rotate(28deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AMBIENT GLOW ORBS -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- SNOWFALL -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- FAIRY LIGHTS -->
+    <div class="fairy-wire" id="fairyLights"></div>
+
+    <!-- INTRO GIFT BOX -->
+    <div id="giftOverlay" onclick="openGift()">
+        <div class="gift-stage">
+            <div class="gift-halo"></div>
+            <div class="gift-box">🎁</div>
+        </div>
+        <div class="gift-title">A Christmas Gift for You</div>
+        <div class="gift-sub">Someone who loves you dearly made this just for you.</div>
+        <div class="tap-pill">Tap to unwrap ❤️</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="wrapper">
+        <div class="hero">
+            <div class="hero-badge">❄️ December 25, 2026</div>
+            <h1>Merry Christmas,<br />My Love</h1>
+            <p>Distance fades when two hearts beat as one ✨</p>
+        </div>
+
+        <!-- PHOTO + LETTER CARD -->
+        <div class="glass-card">
+            <div class="photo-wrap">
+                <div class="photo-inner">
+                    <img src="https://i.ibb.co/B2YRZkfd/Whats-App-Image-2026-12-25-at-00-17-52.jpg"
+                        alt="My Favorite Person" />
+                    <div class="photo-tag">❤️ My Favorite Gift</div>
+                </div>
+            </div>
+
+            <div class="letter-text">
+                <span id="typedText"></span><span class="cursor"></span>
+            </div>
+            <div class="signature">— Forever Yours, Zephania</div>
+
+            <div class="btn-grid">
+                <button class="btn btn-crimson" onclick="sendReaction(event, 'hug')">
+                    🤗 Hugs (<span id="hugCount">0</span>)
+                </button>
+                <button class="btn btn-gold" onclick="sendReaction(event, 'kiss')">
+                    💋 Kisses (<span id="kissCount">0</span>)
+                </button>
+            </div>
+            <button class="btn btn-soft" onclick="replayLetter()">✨ Replay Love Letter</button>
+        </div>
+
+        <!-- REASONS CAROUSEL -->
+        <div class="glass-card">
+            <div class="section-head">
+                <span>✨ Why You're Special</span>
+                <span id="reasonCounter"
+                    style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;color:var(--muted);">1 /
+                    5</span>
+            </div>
+            <div class="reason-box" id="reasonText"></div>
+            <div class="reason-dots" id="reasonDots"></div>
+            <button class="btn btn-soft" onclick="nextReason()">Next Sweet Note →</button>
+        </div>
+
+        <!-- LOCAL DATABASE WISHES -->
+        <div class="glass-card">
+            <div class="section-head">
+                <span>💌 Christmas Memory Box</span>
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+                Write a wish, a promise, or a reply. It's saved privately right here on your device.
+            </p>
+            <textarea id="wishInput" placeholder="Write something sweet for us to remember..."></textarea>
+            <button class="btn btn-crimson" style="width:100%;margin-top:10px;" onclick="saveWish()">
+                Save to Our Memory 🎄
+            </button>
+            <div class="wish-list" id="wishList"></div>
+        </div>
+    </div>
+
+    <script>
+        // ================= 1. FAIRY LIGHTS =================
+        const lightsWrap = document.getElementById("fairyLights");
+        for (let i = 0; i < 16; i++) {
+            const b = document.createElement("div");
+            b.className = "bulb";
+            lightsWrap.appendChild(b);
+        }
+
+        // ================= 2. SOFT SNOWFALL =================
+        const canvas = document.getElementById("snowCanvas");
+        const ctx = canvas.getContext("2d");
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        const flakes = Array.from({length: 75}, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.8 + 0.8,
+            d: Math.random() * 1.1 + 0.35,
+            drift: Math.random() * 0.6 - 0.3,
+            alpha: Math.random() * 0.55 + 0.35
+        }));
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (const f of flakes) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+                f.y += f.d;
+                f.x += f.drift;
+                if (f.y > height) {f.y = -6; f.x = Math.random() * width;}
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+        window.addEventListener("resize", () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // ================= 3. GIFT UNWRAP & TYPEWRITER =================
+        const loveLetter =
+            "Merry Christmas, my love. Out of every gift in the world, having you in my life is the one I'm most grateful for. " +
+            "Every time I look at this picture, my heart feels calm and full. Thank you for your kindness, your laughter, and the warmth you bring into my days. " +
+            "No matter the distance, you are always close to my heart. Here's to more memories, louder laughs, and a beautiful year ahead together. ❤️";
+
+        let typeIdx = 0;
+        let typeTimer = null;
+
+        function openGift() {
+            document.getElementById("giftOverlay").classList.add("opened");
+            burstEmojis(window.innerWidth / 2, window.innerHeight / 2, ["🎄", "✨", "❤️", "🎁", "❄️", "💖"], 22);
+            startTyping();
+        }
+
+        function startTyping() {
+            clearTimeout(typeTimer);
+            typeIdx = 0;
+            const el = document.getElementById("typedText");
+            el.textContent = "";
+            function type() {
+                if (typeIdx < loveLetter.length) {
+                    el.textContent += loveLetter.charAt(typeIdx);
+                    typeIdx++;
+                    typeTimer = setTimeout(type, 30);
+                }
+            }
+            type();
+        }
+
+        function replayLetter() {
+            burstEmojis(window.innerWidth / 2, window.innerHeight / 2, ["✨", "❤️"], 8);
+            startTyping();
+        }
+
+        // ================= 4. REASONS CAROUSEL =================
+        const reasons = [
+            "Your smile instantly turns my hardest days into my favorite ones.",
+            "You make even the simplest conversations feel warm and unforgettable.",
+            "I admire how genuine, strong, and effortlessly graceful you are.",
+            "Loving you from afar has taught me how real and steady my heart is.",
+            "If I could make one Christmas wish, it would simply be more time with you."
+        ];
+        let reasonIdx = 0;
+
+        function renderReason() {
+            const box = document.getElementById("reasonText");
+            box.style.opacity = "0";
+            box.style.transform = "translateY(6px)";
+            setTimeout(() => {
+                box.textContent = `"${reasons[reasonIdx]}"`;
+                box.style.opacity = "1";
+                box.style.transform = "translateY(0)";
+            }, 180);
+            document.getElementById("reasonCounter").textContent = `${reasonIdx + 1} / ${reasons.length}`;
+            const dots = document.getElementById("reasonDots");
+            dots.innerHTML = reasons.map((_, i) => `<div class="r-dot ${i === reasonIdx ? "active" : ""}"></div>`).join("");
+        }
+        function nextReason() {
+            reasonIdx = (reasonIdx + 1) % reasons.length;
+            renderReason();
+            burstEmojis(window.innerWidth / 2, window.innerHeight * 0.65, ["✨", "💛", "❤️"], 6);
+        }
+        renderReason();
+
+        // ================= 5. LOCAL DATABASE =================
+        const DB_KEY = "xmas_love_local_db_v2";
+
+        function loadDB() {
+            const def = {hugs: 0, kisses: 0, wishes: []};
+            try {
+                return JSON.parse(localStorage.getItem(DB_KEY)) || def;
+            } catch {
+                return def;
+            }
+        }
+        function saveDB(data) {
+            localStorage.setItem(DB_KEY, JSON.stringify(data));
+        }
+
+        function renderStats() {
+            const db = loadDB();
+            document.getElementById("hugCount").textContent = db.hugs;
+            document.getElementById("kissCount").textContent = db.kisses;
+        }
+
+        function sendReaction(e, type) {
+            const db = loadDB();
+            if (type === "hug") {
+                db.hugs++;
+                burstEmojis(e.clientX, e.clientY, ["🤗", "❤️", "✨"], 10);
+            } else {
+                db.kisses++;
+                burstEmojis(e.clientX, e.clientY, ["💋", "💖", "✨"], 10);
+            }
+            saveDB(db);
+            renderStats();
+        }
+
+        function burstEmojis(x, y, emojis, count) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement("div");
+                el.className = "particle";
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = (x + (Math.random() * 160 - 80)) + "px";
+                el.style.top = (y + (Math.random() * 50 - 25)) + "px";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1900);
+            }
+        }
+
+        function renderWishes() {
+            const db = loadDB();
+            const list = document.getElementById("wishList");
+            if (db.wishes.length === 0) {
+                list.innerHTML = `<div class="wish-item" style="text-align:center;color:var(--muted);">No memories saved yet. Leave the first Christmas note! 💌</div>`;
+                return;
+            }
+            list.innerHTML = db.wishes.map((w, idx) => `
+        <div class="wish-item">
+          <div>${escapeHtml(w.text)}</div>
+          <div class="wish-meta">
+            <span>${w.date}</span>
+            <span class="del-btn" onclick="deleteWish(${idx})">Delete</span>
+          </div>
+        </div>
+      `).join("");
+        }
+
+        function saveWish() {
+            const input = document.getElementById("wishInput");
+            const text = input.value.trim();
+            if (!text) return;
+            const db = loadDB();
+            const now = new Date();
+            const dateStr = now.toLocaleString("en-US", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"});
+            db.wishes.unshift({text, date: dateStr});
+            saveDB(db);
+            input.value = "";
+            renderWishes();
+            burstEmojis(window.innerWidth / 2, window.innerHeight - 160, ["⭐", "❤️", "🎄", "✨"], 10);
+        }
+
+        function deleteWish(index) {
+            const db = loadDB();
+            db.wishes.splice(index, 1);
+            saveDB(db);
+            renderWishes();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[m]);
+        }
+
+        renderStats();
+        renderWishes();
+    </script>
+</body>
+
+</html>
